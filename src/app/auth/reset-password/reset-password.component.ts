@@ -21,7 +21,7 @@ import { environment } from '../../../environments/environment';
   ]
 })
 export class ResetPasswordComponent implements OnInit {
-  private base = environment.apiBaseUrl;
+  private base = environment.loginBaseUrl;
 
   token: string = '';
   password: string = '';
