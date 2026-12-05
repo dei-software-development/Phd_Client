@@ -119,6 +119,15 @@ getRole(): string | string[] | null {
 }
 isAuthorizedForAcademic(): boolean {
   const role = this.getRole();
+  if (!role) {
+    return false;
+  }
+  
+  if (Array.isArray(role)) {
+    console.log('User roles:isAuthorizedForAcademic', role.includes('ROLE_ADMIN')); // debug log
+    return (role.includes('ROLE_ADMIN')|| role.includes('ROLE_EXAMADMIN'));
+  }
+
   return role === 'ROLE_ADMIN' || role === 'ROLE_EXAMADMIN';
 }
 
@@ -134,6 +143,7 @@ isAuthorizedForAcademic(): boolean {
   }
 
   if (Array.isArray(role)) {
+    console.log('User roles:', role.includes('ROLE_ADMIN')); // debug log
     return role.includes('ROLE_ADMIN');
   }
 

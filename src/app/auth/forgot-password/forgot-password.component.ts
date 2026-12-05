@@ -26,7 +26,7 @@ import { MessageService } from '../../services/message.service';
 })
 export class ForgotPasswordComponent {
 
-private base = environment.apiBaseUrl;
+private base = environment.loginBaseUrl;
   email: string = '';
   loading: boolean = false;
   message: string = '';
